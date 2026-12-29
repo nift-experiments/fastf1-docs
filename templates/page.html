@@ -1,0 +1,53 @@
+$[p := "generated/ctx/" + page.name.replace("/", "__") + ".json"]$[d := inject(p)]$[site := inject("generated/site.json")]<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+@input('templates/partials/head.html')
+</head>
+<body class="page-$[html_escape(page.name.replace("/", "-"))]">
+@input('templates/partials/header.html')
+<div class="layout">
+@if(page.name != "index" && page.name != "404"){
+@input('templates/partials/sidebar.html')
+}
+<main id="main" class="main">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    @for(b : d.breadcrumbs){<a href="$[b[1]]">$[html_escape(b[0])]</a><span aria-hidden="true">/</span>}
+  </nav>
+  @if(page.name == "search"){
+    <section class="search-page">
+      <h1>Search</h1>
+      <div class="search-inline"><label for="page-search">Search the documentation</label><input id="page-search" type="search" placeholder="Search FastF1 docs…" autocomplete="off"></div>
+      <p id="page-search-status" class="muted" role="status" aria-live="polite"></p>
+      <div id="page-search-results" class="search-results"></div>
+    </section>
+  }
+  <div class="content-grid">
+    <article class="doc-content">
+      $[d.body]
+    </article>
+    @if(d.toc.size() > 0 && page.name != "index"){
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        @for(t : d.toc){<a href="#$[attr_escape(t[0])]">$[html_escape(t[1])]</a>}
+      </aside>
+    }
+  </div>
+  <nav class="prev-next" aria-label="Page navigation">
+    @if(d.prev){<a class="prev" href="$[d.prev[1]]"><small>Previous</small><span>$[html_escape(d.prev[0])]</span></a>}else{<span></span>}
+    @if(d.next){<a class="next" href="$[d.next[1]]"><small>Next</small><span>$[html_escape(d.next[0])]</span></a>}
+  </nav>
+</main>
+</div>
+@input('templates/partials/footer.html')
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head"><h2 id="search-title">Search FastF1 documentation</h2><button id="search-close" type="button" aria-label="Close search">×</button></div>
+    <input id="search-input" type="search" placeholder="Search pages, API symbols and headings…" autocomplete="off">
+    <p id="search-status" class="muted" role="status" aria-live="polite"></p>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+<script src="/assets/docs.js" defer></script>
+<div hidden>@content</div>
+</body>
+</html>

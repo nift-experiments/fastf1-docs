@@ -1,0 +1,11 @@
+<aside class="sidebar" id="sidebar" aria-label="Section navigation">
+  <p class="sidebar-title">Section navigation</p>
+  @if(d.section != "" && d.section != "index"){
+    @for(item : site.subtrees[d.section]){
+      <a class="nav-link" href="$[item.url]">$[html_escape(item.label)]</a>
+      @for(child : item.children){<a class="nav-link sub" href="$[child.url]">$[html_escape(child.label)]</a>}
+    }
+  }else{
+    @for(s : site.sections){<a class="nav-link" href="$[s.url]">$[html_escape(s.label)]</a>}
+  }
+</aside>

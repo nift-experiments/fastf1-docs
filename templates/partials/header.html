@@ -1,0 +1,14 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/"><img src="/assets/banner.png" alt="" height="28"><span>FastF1 <small>v$[html_escape(site.version)]</small></span></a>
+    <nav class="topnav" aria-label="Documentation sections">
+      @for(s : site.sections){<a href="$[s.url]"@if(d.section == s.key){ class="active" aria-current="true"}>$[html_escape(s.label)]</a>}
+    </nav>
+    <div class="top-actions">
+      <button id="search-open" type="button" aria-haspopup="dialog">Search <kbd>/</kbd></button>
+      <button id="theme-toggle" type="button" aria-label="Toggle colour theme">Theme</button>
+      <button id="nav-toggle" type="button" aria-label="Toggle navigation">Menu</button>
+    </div>
+  </div>
+</header>
