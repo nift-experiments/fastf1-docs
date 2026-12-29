@@ -21,3 +21,10 @@ Linode g8-dedicated-16-4 (4 vCPU, 16 GiB, us-sea), Sphinx 8.2.3, FastF1 upstream
 - Verification: 170/170 routes; 916 ids/anchors; 209 API signatures; 0 mismatches/missing; 0 broken links/fragments; negative controls 6/6. Lighthouse 100/100/100/92 home, 100/100/100/100 session; axe 0.
 - Complete docs build including Sphinx ~141.9 s (does not beat 1.80 s); Nift publication 0.11 s and template edits 0.16 s do. Retained Sphinx extraction remains dominant.
 - Infrastructure: shared campaign instance, $0.79 total compute.
+
+## Round three
+
+- Direct Sphinx export remains integrated via html-page-context; warm complete no-change 6.47 s (Sphinx 6.43 s, Nift 0.02 s, search 0.03 s); RST edit 6.67 s; template edit 121 ms; context edit 29 ms.
+- 30 inherited upstream missing-fragment references mapped in scripts/upstream-defects.json and corrected locally; output missing fragments 30 → 0, upstream defects 30 documented.
+- Faithful nav toggle accessible name and mobile overflow fixes; axe-zero on representative pages; 170/170 routes, 916 anchors, 209 signatures verified.
+- Evidence: benchmarks/r3-fastf1.json, verification/r3-verify-fastf1.json.
