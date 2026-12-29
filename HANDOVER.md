@@ -320,10 +320,12 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 
 ## Current project handover — fastf1-docs (faithful)
 
-- Status: implementation and verification complete; benchmark/publication campaign in progress (2026-12-30).
+- Status: complete engineering migration, Linode benchmarks, verification and Nift Labs report publication (2026-12-29/30).
 - Upstream pinned at `07d83bdc2676a75064da77ba6c3f185a9014fcbf` from https://github.com/theOehrly/Fast-F1.
 - Nift v4.24.0 binary SHA-256 `43f8c7767b05923360f1ea9abf7c6754eb75179188ad608fa379af79aa637b92`.
 - Architecture: Faithful Nift publication of the FastF1 Sphinx documentation, retaining Python sources, Sphinx autodoc/sphinx-gallery extraction, anchors, signatures, examples and search.
 - Reproduction: see `README.md` and `docs/`.
 - Verification: run `python3 scripts/verify.py` after building. Browser/fixture checks and benchmark receipts live in the campaign evidence.
 - Do not compare dynamic server-rendered upstream routes with pre-generated Nift routes without qualification.
+- Final benchmark summary: Experiment D faithful: 170/170 routes, 916 anchors, 209 API signatures verified; upstream Sphinx cold 137.29 s; Nift full render 0.114 s; template edit 0.159 s; negative controls 6/6; report https://lab.nift.dev/sites/fastf1-docs/.
+- Infrastructure: single shared Linode g8-dedicated-16-4 3.765 h, estimated $0.79 total; instance deleted and no campaign resources remain. Raw evidence: benchmarks/ and verification/.
